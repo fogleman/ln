@@ -1,7 +1,5 @@
 package ln
 
-import "math"
-
 type Cube struct {
 	Min Vector
 	Max Vector
@@ -34,11 +32,8 @@ func (c *Cube) Contains(v Vector, f float64) bool {
 }
 
 func (c *Cube) Intersect(r Ray) Hit {
-	n := c.Min.Sub(r.Origin).Div(r.Direction)
-	f := c.Max.Sub(r.Origin).Div(r.Direction)
-	n, f = n.Min(f), n.Max(f)
-	t0 := math.Max(math.Max(n.X, n.Y), n.Z)
-	t1 := math.Min(math.Min(f.X, f.Y), f.Z)
+	bounds := Box{c.Min, c.Max}
+	t0, t1 := bounds.Intersect(r)
 	if t0 < 1e-3 && t1 > 1e-3 {
 		return Hit{c, t1}
 	}
